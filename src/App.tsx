@@ -1,35 +1,58 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import Buttom from './components/ui/Buttom';
+import Input from './components/ui/input';
+import { formInputsList, productList } from './data';
+import ProductCard from 'e:/react_projects/project_02/src/components/ProductCard.tsx';
+import Module from 'e:/react_projects/project_02/src/components/ui/Module.tsx';
+import { useState } from 'react';
 
-function App() {
-  const [count, setCount] = useState(0)
+const App = () => {
+  /* __________ STATE __________ */
 
+    const [isOpen, setIsOpen] = useState(false);
+
+  /* __________ HANDLER __________ */
+
+  function open() {
+      setIsOpen(true);
+    }
+
+  
+    function close() {
+      setIsOpen(false);
+    }
+
+  /* __________ Renders __________ */
+
+   const renderProductList = productList.map(product => <ProductCard key={product.id} product= {product} />)
+
+   const renderFormInputList = formInputsList.map(input => 
+   <div className='flex flex-col'>
+    <label htmlFor={input.id} className='ml-1 text-sm font-medium text-gray-700'>{input.label}</label>
+    <Input type='text' id={input.id} name={input.name} />
+   </div> );
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <main className="container mx-auto">
+      <Buttom className='bg-indigo-700 hover:bg-indigo-800' onClick={open}>Add</Buttom>
+      <div className="m-5 p-2 rounded-md grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:gird-cols-4 gap-4 ">
+        {renderProductList}
+       
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+      
+      <Module isOpen={isOpen} close={close} title="Add A New Product">
+         <div className="space-y-3">
+         {renderFormInputList}
+        <div className="flex items-center space-x-3">
+        <Buttom className="bg-indigo-700 hover:bg-indigo-800">Submit</Buttom>
+      <Buttom className="bg-gray-500 hover:bg-gray-400">Cancel</Buttom>
+        </div>
+        </div>
+
+      </Module>
+      
+
+    </main>
+
   )
 }
 
-export default App
+export default App;
