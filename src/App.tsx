@@ -39,13 +39,13 @@ const App = () => {
       </div>
       
       <Module isOpen={isOpen} close={close} title="Add A New Product">
-         <div className="space-y-3">
+         <form className="space-y-3">
          {renderFormInputList}
         <div className="flex items-center space-x-3">
         <Buttom className="bg-indigo-700 hover:bg-indigo-800">Submit</Buttom>
       <Buttom className="bg-gray-500 hover:bg-gray-400">Cancel</Buttom>
         </div>
-        </div>
+        </form>
 
       </Module>
       
