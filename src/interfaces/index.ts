@@ -1,4 +1,3 @@
-import { ProductNameTypes } from "../types";
 
 export interface IProduct {
   id?: string;
@@ -15,7 +14,7 @@ export interface IProduct {
 
 export interface IFormInput {
   id: string;
-  name: ProductNameTypes;
+  name: 'title' | 'price' | 'description' | 'imageURL';
   label: string;
   type: string;
 }
